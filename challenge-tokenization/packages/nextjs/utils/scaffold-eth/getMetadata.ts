@@ -17,6 +17,7 @@ export const getMetadata = ({
   description: string;
   imageRelativePath?: string;
 }): Metadata => {
+  const imagePath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${imageRelativePath}`;
   return {
   metadataBase: new URL(baseUrl),
   title: {
@@ -32,7 +33,7 @@ export const getMetadata = ({
     description: description,
     images: [
       {
-        url: imageRelativePath
+        url: imagePath
       }
     ]
   },
@@ -43,13 +44,13 @@ export const getMetadata = ({
     },
     description: description,
     images: [
-      imageRelativePath
+      imagePath
     ]
   },
   icons: {
     icon: [
       {
-        url: '/favicon.png',
+        url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.png`,
         sizes: '32x32',
         type: 'image/png'
       }

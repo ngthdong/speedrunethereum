@@ -33,7 +33,7 @@ const Home: NextPage = () => {
       </h1>
       <div className="flex flex-col items-center justify-center">
         <Image
-          src="/hero.png"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/hero.png`}
           width="727"
           height="231"
           alt="challenge banner"

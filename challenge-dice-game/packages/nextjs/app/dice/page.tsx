@@ -171,12 +171,12 @@ const DiceGame: NextPage = () => {
           <div className="flex mt-8">
             {rolled ? (
               isRolling ? (
-                <video key="rolling" width={300} height={300} loop src="/rolls/Spin.webm" autoPlay />
+                <video key="rolling" width={300} height={300} loop src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/rolls/Spin.webm`} autoPlay />
               ) : (
-                <video key="rolled" width={300} height={300} src={`/rolls/${rolls[0]?.roll || "0"}.webm`} autoPlay />
+                <video key="rolled" width={300} height={300} src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/rolls/${rolls[0]?.roll || "0"}.webm`} autoPlay />
               )
             ) : (
-              <video ref={videoRef} key="last" width={300} height={300} src={`/rolls/${rolls[0]?.roll || "0"}.webm`} />
+              <video ref={videoRef} key="last" width={300} height={300} src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/rolls/${rolls[0]?.roll || "0"}.webm`} />
             )}
           </div>
         </div>
